@@ -1,5 +1,5 @@
 window.FIREBASE_SETTINGS = {
-  enabled: false,
+  enabled: true,,
   config: {
     apiKey: "AIzaSyD6lDaezh4ssOwlyaLL-SOanbUMvjqowZg",
     authDomain: "foundry-robotics-eecs106a.firebaseapp.com",
