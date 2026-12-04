@@ -1,8 +1,11 @@
-// Paste the Web App configuration from Firebase Console > Project settings.
-// Leave enabled false for a local-only demo. No secret/service-account key belongs here.
 window.FIREBASE_SETTINGS = {
   enabled: false,
   config: {
-    apiKey: '', authDomain: '', projectId: '', storageBucket: '', messagingSenderId: '', appId: ''
+    apiKey: "AIzaSyD6lDaezh4ssOwlyaLL-SOanbUMvjqowZg",
+    authDomain: "foundry-robotics-eecs106a.firebaseapp.com",
+    projectId: "foundry-robotics-eecs106a",
+    storageBucket: "foundry-robotics-eecs106a.firebasestorage.app",
+    messagingSenderId: "543485219671",
+    appId: "1:543485219671:web:ea556da03dcfaa82d7e412"
   }
 };
