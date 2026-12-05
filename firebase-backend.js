@@ -18,14 +18,14 @@ export async function connect(config,callbacks){
       if(seq!==generation)return;
       if(!snap.exists()||!['editor','viewer'].includes(snap.data().role)||!snap.data().firstName)throw Error('Your email is not authorized. Ask the project administrator to add you.');
       current=snap.data();callbacks.onStatus(current,'Cloud connected · shared updates synchronize automatically. '+(current.role==='viewer'?'Read-only access.':'Times shown in Pacific Time.'));
-      stops.push(onSnapshot(collection(db,'tasks'),s=>{const data={};s.forEach(d=>{const v=d.data();data[d.id]={done:v.done,name:v.name,time:time(v.updatedAt)};});callbacks.onTasks(data);},fail));
+      stops.push(onSnapshot(collection(db,'tasks'),s=>{const data={};s.forEach(d=>{const v=d.data();data[d.id]={done:v.done,name:v.name,recordedBy:v.recordedBy??v.name,time:time(v.updatedAt)};});callbacks.onTasks(data);},fail));
       stops.push(onSnapshot(query(collection(db,'updates'),orderBy('createdAt','desc')),s=>callbacks.onLogs(s.docs.map(d=>{const v=d.data();return {...v,id:d.id,time:time(v.createdAt)};})),fail));
       stops.push(onSnapshot(membership,s=>{if(!s.exists()||s.data().role!==current?.role||s.data().firstName!==current?.firstName){signOut(auth).catch(fail);}},fail));
     }catch(e){if(seq!==generation)return;callbacks.onStatus(null,e.message,true);}
   });
   return {
     login:()=>signInWithPopup(auth,new GoogleAuthProvider()),logout:()=>signOut(auth),signedIn:()=>!!auth.currentUser,
-    writeTask:async(id,done,name)=>{const uid=requireEditor();await setDoc(doc(db,'tasks',id),{done,name,uid,updatedAt:serverTimestamp()});},
+    writeTask:async(id,done,name)=>{const uid=requireEditor();await setDoc(doc(db,'tasks',id),{done,name,uid,recordedBy:current.firstName,updatedAt:serverTimestamp()});},
     publish:async(data,files,onProgress)=>{
       const uid=requireEditor(),uploaded=[],total=files.reduce((s,f)=>s+f.size,0);let bytes=0;
       try{for(let i=0;i<files.length;i++){const f=files[i],path=`uploads/${uid}/${data.id}/${i}`,r=ref(storage,path);const transfer=uploadBytesResumable(r,f,{contentType:f.type});await new Promise((resolve,reject)=>transfer.on('state_changed',s=>onProgress(total?100*(bytes+s.bytesTransferred)/total:100),reject,resolve));uploaded.push(r);bytes+=f.size;data.files.push({path,name:f.name,type:f.type,size:f.size});}const {id,...fields}=data;await setDoc(doc(db,'updates',id),{...fields,uid,createdAt:serverTimestamp()});onProgress(100);}catch(e){await Promise.allSettled(uploaded.map(r=>deleteObject(r)));throw e;}
