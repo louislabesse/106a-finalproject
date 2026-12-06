@@ -9,17 +9,18 @@ export async function connect(config,callbacks){
   const time=d=>d?.toMillis?.()??null;
   const requireEditor=()=>{if(!current||current.role!=='editor'||!auth.currentUser)throw Error('An authorized editor account is required.');return auth.currentUser.uid;};
   const fail=e=>{callbacks.onError('Cloud operation failed: '+e.message);};
+  // Public task listener is independent of Google authentication.
+  onSnapshot(collection(db,'tasks'),s=>{const data={};s.forEach(d=>{const v=d.data();data[d.id]={done:v.done,name:v.name,recordedBy:v.recordedBy??v.name,time:time(v.updatedAt)};});callbacks.onTasks(data);},e=>callbacks.onTaskError('Checklist sync failed: '+e.message));
   onAuthStateChanged(auth,async user=>{
-    const seq=++generation;stop();callbacks.onTasks({});callbacks.onLogs([]);
-    if(!user){callbacks.onStatus(null,'Sign in with an authorized Google account to collaborate.');return;}
+    const seq=++generation;stop();callbacks.onLogs([]);
+    if(!user){callbacks.onStatus(null,'Public checklist · view live progress without signing in. Sign in to edit tasks or access private updates.');return;}
     try{
       if(!user.email||!user.emailVerified)throw Error('A verified Google email is required.');
       const membership=doc(db,'members',user.email),snap=await getDoc(membership);
       if(seq!==generation)return;
       if(!snap.exists()||!['editor','viewer'].includes(snap.data().role)||!snap.data().firstName)throw Error('Your email is not authorized. Ask the project administrator to add you.');
       current=snap.data();callbacks.onStatus(current,'Cloud connected · shared updates synchronize automatically. '+(current.role==='viewer'?'Read-only access.':'Times shown in Pacific Time.'));
-      stops.push(onSnapshot(collection(db,'tasks'),s=>{const data={};s.forEach(d=>{const v=d.data();data[d.id]={done:v.done,name:v.name,recordedBy:v.recordedBy??v.name,time:time(v.updatedAt)};});callbacks.onTasks(data);},fail));
-      stops.push(onSnapshot(query(collection(db,'updates'),orderBy('createdAt','desc')),s=>callbacks.onLogs(s.docs.map(d=>{const v=d.data();return {...v,id:d.id,time:time(v.createdAt)};})),fail));
+      stops.push(onSnapshot(query(collection(db,'updates'),orderBy('createdAt','desc')),s=>{if(seq===generation)callbacks.onLogs(s.docs.map(d=>{const v=d.data();return {...v,id:d.id,time:time(v.createdAt)};}));},fail));
       stops.push(onSnapshot(membership,s=>{if(!s.exists()||s.data().role!==current?.role||s.data().firstName!==current?.firstName){signOut(auth).catch(fail);}},fail));
     }catch(e){if(seq!==generation)return;callbacks.onStatus(null,e.message,true);}
   });
