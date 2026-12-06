@@ -7,30 +7,325 @@ window.PROJECT = {
     {name:'Kourosh Salahi', initials:'KS', role:'Supervising TA', org:'UC Berkeley'},
     {name:'Daniel Municio', initials:'DM', role:'Industry supervisor', org:'Foundry Robotics'}
   ],
-  // Dates after Dec 4 are illustrative planning dates; edit when the deadline is known.
-  planStart:'2026-11-20', planEnd:'2026-12-18', snapshot:'2026-12-04',
+  // Confirmed deliverables: Dec 11 and Dec 18. Other future dates are proposed.
+  planStart:"2026-11-20", planEnd:"2026-12-18", snapshot:"2026-12-06",
   packages:[
-    {id:'wp1', title:'Infrastructure & onboarding', start:'2026-11-20', end:'2026-12-01', tasks:[
-      {id:'visit',title:'Visit Foundry Robotics in Emeryville',initial:'done',date:'2026-11-20'},
-      {id:'setup',title:'Understand architecture, SSH, software and RViz setup',initial:'done',date:'2026-12-01'},
-      {id:'website',title:'Create collaborative project website'}]},
-    {id:'wp2',title:'Robot kinematics',start:'2026-12-01',end:'2026-12-07',tasks:[
-      {id:'fk',title:'Implement / verify forward kinematics'}, {id:'ik',title:'Implement / verify inverse kinematics'}, {id:'frames',title:'Validate robot coordinate frames and TCP poses'}]},
-    {id:'wp3',title:'Wrist camera calibration',start:'2026-12-01',end:'2026-12-07',tasks:[
-      {id:'wrist-capture',title:'Acquire 30 ArUco images per wrist camera using freedrive',initial:'done',date:'2026-12-04',approx:true},
-      {id:'handeye',title:'Estimate camera-to-robot transformations'}, {id:'handeye-validation',title:'Validate hand-eye calibration accuracy'}]},
-    {id:'wp4',title:'Object perception',start:'2026-12-01',end:'2026-12-09',tasks:[
-      {id:'venv',title:'Set up Python virtual environment and install PyTorch / AI library',initial:'done',date:'2026-12-04',approx:true},
-      {id:'cable',title:'Demonstrate Ethernet cable recognition using wrist camera',initial:'done',date:'2026-12-04',approx:true},
-      {id:'pose',title:'Estimate object pose and orientation in robot coordinates'}]},
-    {id:'wp5',title:'Global camera calibration',start:'2026-12-04',end:'2026-12-08',tasks:[
-      {id:'global-markers',title:'Place and detect ArUco markers for overview camera',initial:'active'},
-      {id:'global-transform',title:'Estimate overview camera-to-world transform'}, {id:'global-validation',title:'Validate common frame across cameras'}]},
-    {id:'wp6',title:'Grasping & motion planning',start:'2026-12-08',end:'2026-12-14',tasks:[
-      {id:'grasp',title:'Select grasp candidates and approach poses'}, {id:'collision',title:'Plan collision-aware arm motion and verify safety'}, {id:'pick',title:'Demonstrate pick-and-place onto a mount'}]},
-    {id:'wp7',title:'Integration & demonstration',start:'2026-12-14',end:'2026-12-18',tasks:[
-      {id:'generalize',title:'Evaluate generalization across available assemblies'}, {id:'bimanual',title:'Explore mount-free bimanual mating (stretch goal)'}, {id:'final',title:'Record demonstration and document results'}]}
-  ],
-  milestones:[{date:'2026-11-20',title:'Industrial site visit',task:'visit'},{date:'2026-12-01',title:'Technical kickoff',task:'setup'},{date:'2026-12-04',title:'Initial perception proof of concept',task:'cable',approx:true},{date:'2026-12-08',title:'Common camera reference frame',task:'global-validation',planned:true},{date:'2026-12-14',title:'Pick-and-place demonstration',task:'pick',planned:true},{date:'2026-12-18',title:'Final integration & documentation',task:'final',planned:true}],
+  {
+    "id": "wp1",
+    "title": "Infrastructure & onboarding",
+    "start": "2026-11-20",
+    "end": "2026-12-06",
+    "tasks": [
+      {
+        "id": "visit",
+        "title": "Visit Foundry Robotics in Emeryville",
+        "initial": "done",
+        "date": "2026-11-20",
+        "approx": false
+      },
+      {
+        "id": "setup",
+        "title": "Understand architecture, SSH, software and RViz setup",
+        "initial": "done",
+        "date": "2026-12-01",
+        "approx": false
+      },
+      {
+        "id": "website",
+        "title": "Create collaborative project website",
+        "initial": "done",
+        "date": "2026-12-06",
+        "approx": true,
+        "note": "Website deployed; final submission is a separate deliverable."
+      },
+      {
+        "id": "camera-streams",
+        "title": "Restore camera streams and verify 30 Hz on all three ZED cameras",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true,
+        "note": "Colour, depth and intrinsics restored for wrist cameras; stale launch processes resolved."
+      },
+      {
+        "id": "tf-conflict",
+        "title": "Resolve ROS 2 TF frame conflict",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true
+      }
+    ]
+  },
+  {
+    "id": "wp2",
+    "title": "Robot kinematics",
+    "start": "2026-12-01",
+    "end": "2026-12-10",
+    "tasks": [
+      {
+        "id": "fk",
+        "title": "Implement / verify forward kinematics"
+      },
+      {
+        "id": "ik",
+        "title": "Implement / verify inverse kinematics"
+      },
+      {
+        "id": "frames",
+        "title": "Validate robot coordinate frames and TCP poses",
+        "note": "Separate from the resolved TF conflict; full TCP validation not reported."
+      }
+    ]
+  },
+  {
+    "id": "wp3",
+    "title": "Wrist camera calibration",
+    "start": "2026-12-01",
+    "end": "2026-12-04",
+    "tasks": [
+      {
+        "id": "wrist-capture",
+        "title": "Acquire 30 calibration images per wrist camera at varied arm poses",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true,
+        "note": "Hand-eye report describes a fixed checkerboard; a later update reports switching to AprilGrid."
+      },
+      {
+        "id": "handeye",
+        "title": "Check wrist camera-to-end-link transformations",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true,
+        "note": "Hand-eye check supports retaining the existing URDF extrinsics. Calibration scripts are in calibration/."
+      },
+      {
+        "id": "handeye-validation",
+        "title": "Validate wrist hand-eye calibration accuracy",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true,
+        "note": "Reported error approximately 2 mm (Chaewon reports below 2 mm)."
+      },
+      {
+        "id": "aprilgrid",
+        "title": "Switch to large AprilGrid and resolve detection issues",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true,
+        "note": "Reported wrist reprojection error ~0.5 px."
+      }
+    ]
+  },
+  {
+    "id": "wp4",
+    "title": "Object perception & 3D localisation",
+    "start": "2026-12-01",
+    "end": "2026-12-10",
+    "tasks": [
+      {
+        "id": "venv",
+        "title": "Set up Python virtual environment and install PyTorch / AI library",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true
+      },
+      {
+        "id": "cable",
+        "title": "Demonstrate Ethernet cable recognition using wrist camera",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true,
+        "note": "SAM3 detects the plug after manual cropping; automatic localisation is not yet validated."
+      },
+      {
+        "id": "sam-cover",
+        "title": "Validate SAM3 text-prompt segmentation of ignition cover",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true,
+        "note": "Prompt: metal cover with mounting holes; reported confidence 0.95 (not localisation accuracy)."
+      },
+      {
+        "id": "cloud-crop",
+        "title": "Isolate target 3D point cloud using SAM3 mask",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true,
+        "note": "Project depth points into RGB and retain points inside the mask."
+      },
+      {
+        "id": "test-frames",
+        "title": "Record depth/RGB test set and measure cover dimensions",
+        "initial": "done",
+        "date": "2026-12-04",
+        "approx": true,
+        "note": "10 arm A frames, 0.20–0.35 m, tilt 1–48°; ignition cover 74 × 98 × 14 mm; sprocket cover 72 × 64 × 21 mm."
+      },
+      {
+        "id": "hsv-depth",
+        "title": "Implement HSV and depth-based detection as backup"
+      },
+      {
+        "id": "sam-eval",
+        "title": "Evaluate SAM3 on recorded frames and select robust prompts"
+      },
+      {
+        "id": "cable-tiles",
+        "title": "Test 4 × 4 image tiling for small Ethernet plug localisation"
+      },
+      {
+        "id": "pose",
+        "title": "Estimate object pose and orientation in robot coordinates",
+        "initial": "active",
+        "note": "Isolated point clouds obtained; quantitative pose accuracy still pending."
+      },
+      {
+        "id": "ruler-validation",
+        "title": "Validate 3D localisation against ruler measurements"
+      }
+    ]
+  },
+  {
+    "id": "wp5",
+    "title": "Overview camera calibration",
+    "start": "2026-12-04",
+    "end": "2026-12-09",
+    "tasks": [
+      {
+        "id": "global-markers",
+        "title": "Place and detect calibration board for overview camera",
+        "initial": "active",
+        "note": "Use the large AprilGrid flat at nine table locations."
+      },
+      {
+        "id": "overview-script",
+        "title": "Update overview calibration script on Jetson and prepare synchronized streams"
+      },
+      {
+        "id": "overview-samples",
+        "title": "Capture nine paired overview/wrist observations"
+      },
+      {
+        "id": "global-transform",
+        "title": "Solve and publish overview camera-to-world transform",
+        "note": "Overview camera is not in URDF; solve after nine samples."
+      },
+      {
+        "id": "global-validation",
+        "title": "Validate common frame across cameras",
+        "note": "Targets: RMS < 2 mm and depth range ≥ 30 cm; not yet measured."
+      }
+    ]
+  },
+  {
+    "id": "wp6",
+    "title": "Grasping & motion planning",
+    "start": "2026-12-04",
+    "end": "2026-12-16",
+    "tasks": [
+      {
+        "id": "gripper-fit",
+        "title": "Resolve ignition cover grasp / gripper compatibility",
+        "initial": "active",
+        "note": "Handle approved by Daniel; wider gripper also proposed. Actual opening and solution to verify."
+      },
+      {
+        "id": "grasp",
+        "title": "Select grasp candidates and approach poses",
+        "note": "Consider superquadrics for simple cover geometry."
+      },
+      {
+        "id": "collision",
+        "title": "Plan collision-aware arm motion and verify safety"
+      },
+      {
+        "id": "pick",
+        "title": "Demonstrate pick-and-place onto a mount"
+      }
+    ]
+  },
+  {
+    "id": "wp7",
+    "title": "Integration, presentation & final website",
+    "start": "2026-12-08",
+    "end": "2026-12-18",
+    "tasks": [
+      {
+        "id": "presentation",
+        "title": "Prepare and deliver progress presentation — Friday, December 11"
+      },
+      {
+        "id": "generalize",
+        "title": "Evaluate generalization across available assemblies"
+      },
+      {
+        "id": "bimanual",
+        "title": "Explore mount-free bimanual mating (stretch goal)"
+      },
+      {
+        "id": "final",
+        "title": "Record demonstration and document results"
+      },
+      {
+        "id": "website-submit",
+        "title": "Finalize and submit project website — Friday, December 18"
+      }
+    ]
+  }
+],
+  milestones:[
+  {
+    "date": "2026-11-20",
+    "title": "Industrial site visit",
+    "task": "visit"
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Technical kickoff",
+    "task": "setup"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Three cameras operational at 30 Hz",
+    "task": "camera-streams",
+    "approx": true
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Wrist calibration validated; URDF extrinsics retained",
+    "task": "handeye-validation",
+    "approx": true
+  },
+  {
+    "date": "2026-12-04",
+    "title": "SAM3 segmentation and isolated 3D point cloud",
+    "task": "cloud-crop",
+    "approx": true
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Overview camera-to-world calibration validated",
+    "task": "global-validation",
+    "planned": true
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Progress presentation — first deliverable",
+    "task": "presentation",
+    "deadline": true
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Pick-and-place demonstration target",
+    "task": "pick",
+    "planned": true
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Final project website submission",
+    "task": "website-submit",
+    "deadline": true
+  }
+],
   gallery:[{file:'manip1.png',title:'Robotic cell / team at work'},{file:'manip2.png',title:'Hands-on manipulation'},{file:'manip3.png',title:'Experimental session'},{file:'manip4.png',title:'Robotic setup'},{file:'manip5.png',title:'Development session'},{file:'manip6.png',title:'Testing and integration'},{file:'rviz.png',title:'RViz robot model'},{file:'calibration.png',title:'ArUco calibration'},{file:'perception.png',title:'Object recognition'}]
 };

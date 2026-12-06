@@ -6,7 +6,7 @@ service cloud.firestore {
     function member() { return verified() && exists(memberPath()) && get(memberPath()).data.role in ['editor','viewer']; }
     function editor() { return member() && get(memberPath()).data.role == 'editor'; }
     function author(d) { return d.uid == request.auth.uid && d.name == get(memberPath()).data.firstName; }
-    function validTask(id) { return id in ['visit','setup','website','fk','ik','frames','wrist-capture','handeye','handeye-validation','venv','cable','pose','global-markers','global-transform','global-validation','grasp','collision','pick','generalize','bimanual','final']; }
+    function validTask(id) { return id in ['visit','setup','website','camera-streams','tf-conflict','fk','ik','frames','wrist-capture','handeye','handeye-validation','aprilgrid','venv','cable','sam-cover','cloud-crop','test-frames','hsv-depth','sam-eval','cable-tiles','pose','ruler-validation','global-markers','overview-script','overview-samples','global-transform','global-validation','gripper-fit','grasp','collision','pick','presentation','generalize','bimanual','final','website-submit']; }
     function teamName(name) { return name in ['Louis','Paul','Chaewon','Léo','Kourosh','Daniel']; }
     function validTaskData(id) {
       let d = request.resource.data;
