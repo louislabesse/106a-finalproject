@@ -14,6 +14,7 @@ export async function connect(config,callbacks){
   onAuthStateChanged(auth,async user=>{
     const seq=++generation;stop();callbacks.onLogs([]);
     if(!user){callbacks.onStatus(null,'Public checklist · view live progress without signing in. Sign in to edit tasks or access private updates.');return;}
+    callbacks.onStatus(null,'Checking account authorization…');
     try{
       if(!user.email||!user.emailVerified)throw Error('A verified Google email is required.');
       const membership=doc(db,'members',user.email),snap=await getDoc(membership);
@@ -27,9 +28,34 @@ export async function connect(config,callbacks){
   return {
     login:()=>signInWithPopup(auth,new GoogleAuthProvider()),logout:()=>signOut(auth),signedIn:()=>!!auth.currentUser,
     writeTask:async(id,done,name)=>{const uid=requireEditor();await setDoc(doc(db,'tasks',id),{done,name,uid,recordedBy:current.firstName,updatedAt:serverTimestamp()});},
-    publish:async(data,files,onProgress)=>{
-      const uid=requireEditor(),uploaded=[],total=files.reduce((s,f)=>s+f.size,0);let bytes=0;
-      try{for(let i=0;i<files.length;i++){const f=files[i],path=`uploads/${uid}/${data.id}/${i}`,r=ref(storage,path);const transfer=uploadBytesResumable(r,f,{contentType:f.type});await new Promise((resolve,reject)=>transfer.on('state_changed',s=>onProgress(total?100*(bytes+s.bytesTransferred)/total:100),reject,resolve));uploaded.push(r);bytes+=f.size;data.files.push({path,name:f.name,type:f.type,size:f.size});}const {id,...fields}=data;await setDoc(doc(db,'updates',id),{...fields,uid,createdAt:serverTimestamp()});onProgress(100);}catch(e){await Promise.allSettled(uploaded.map(r=>deleteObject(r)));throw e;}
+    publish:async(data,files,thumbs,onProgress)=>{
+      const uid=requireEditor(), recorder=current.firstName, seq=generation;
+      const uploaded=[], entries=new Array(files.length), sizes=files.map((f,i)=>f.size+(thumbs[i]?.size||0));
+      const sent=files.map(()=>0), total=sizes.reduce((a,b)=>a+b,0);
+      let next=0, failure=null;
+      const report=()=>onProgress(total?100*sent.reduce((a,b)=>a+b,0)/total:100,sent.map((n,i)=>100*n/sizes[i]));
+      const checkSession=()=>{if(seq!==generation||requireEditor()!==uid)throw Error('Account changed during upload.');};
+      const upload=async(path,blob,i,offset)=>{
+        checkSession(); const r=ref(storage,path); uploaded.push(r);
+        const transfer=uploadBytesResumable(r,blob,{contentType:blob.type});
+        await new Promise((resolve,reject)=>transfer.on('state_changed',snap=>{sent[i]=offset+snap.bytesTransferred;report();},reject,resolve));
+        sent[i]=offset+blob.size;report();
+      };
+      async function worker(){
+        while(!failure&&next<files.length){const i=next++,f=files[i],path=`uploads/${uid}/${data.id}/${i}`,thumb=thumbs[i];
+          try{await upload(path,f,i,0); const entry={path,name:f.name,type:f.type,size:f.size};
+            if(thumb){await upload(path+'-thumb',thumb,i,f.size);entry.thumbnailPath=path+'-thumb';}
+            entries[i]=entry;
+          }catch(e){failure=e;}
+        }
+      }
+      try{
+        await Promise.all(Array.from({length:Math.min(3,files.length)},worker));
+        if(failure)throw failure;checkSession();
+        const {id,files:unused,...fields}=data;
+        await setDoc(doc(db,'updates',id),{...fields,files:entries,uid,recordedBy:recorder,createdAt:serverTimestamp()});
+        onProgress(100,files.map(()=>100));
+      }catch(e){await Promise.allSettled(uploaded.map(r=>deleteObject(r)));throw e;}
     },
     getFile:path=>getBlob(ref(storage,path),50*1024*1024)
   };

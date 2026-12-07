@@ -7,7 +7,13 @@ service firebase.storage {
     function editor() { return verified() && firestore.get(memberPath()).data.role == 'editor'; }
     match /uploads/{uid}/{updateId}/{fileId} {
       allow read: if member();
-      allow create: if editor() && request.auth.uid == uid && fileId in ['0','1','2','3','4'] && request.resource.size > 0 && request.resource.size <= 50 * 1024 * 1024 && request.resource.contentType.matches('image/(png|jpeg|webp|gif)|video/(mp4|webm|quicktime)|application/pdf');
+      allow create: if editor() && request.auth.uid == uid
+        && !firestore.exists(/databases/(default)/documents/updates/$(updateId))
+        && request.resource.size > 0
+        && ((fileId.matches('([0-9]|1[0-9])') && request.resource.size <= 50 * 1024 * 1024
+             && request.resource.contentType.matches('image/(png|jpeg|webp|gif)|video/(mp4|webm|quicktime)|application/pdf'))
+            || (fileId.matches('([0-9]|1[0-9])-thumb') && request.resource.size <= 1024 * 1024
+                && request.resource.contentType == 'image/webp'));
       allow delete: if editor() && request.auth.uid == uid && !firestore.exists(/databases/(default)/documents/updates/$(updateId));
       allow update: if false;
     }
