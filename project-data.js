@@ -1,14 +1,14 @@
 window.PROJECT = {
   team: [
-    {name:'Louis Labesse', initials:'LL', role:'Student engineer', org:'UC Berkeley'},
-    {name:'Paul Lee', initials:'PL', role:'Student engineer', org:'UC Berkeley'},
-    {name:'Chaewon Baek', initials:'CB', role:'Student engineer', org:'UC Berkeley'},
-    {name:'Léo Pouilly', initials:'LP', role:'Student engineer', org:'UC Berkeley'},
+    {name:'Louis Labesse', initials:'LL', role:'Calibration & documentation', bio:'Mechanical engineering graduate student in product design. Louis collected hand–eye data, checked arm A with a ChArUco board and built the shared website and engineering logbook.', org:'UC Berkeley'},
+    {name:'Paul Lee', initials:'PL', role:'Calibration & system integration', bio:'Student engineer focused on coordinating the two arms. Paul registered the overview camera, probed the engine seat, integrated the placement sequence and evaluated placement error and handover.', org:'UC Berkeley'},
+    {name:'Chaewon Baek', initials:'CB', role:'Perception & manipulation', bio:'Student engineer focused on vision-guided grasping. Chaewon integrated SAM3, extracted 3D part geometry, developed the grasp and IK pipeline and evaluated multi-view scouting.', org:'UC Berkeley'},
+    {name:'Léo Pouilly', initials:'LP', role:'Motion planning & validation', bio:'Student engineer focused on collision-aware motion. Léo recorded RGB-D test data, built and optimized the RRT-Connect planner and checked trajectories against simulated obstacles.', org:'UC Berkeley'},
     {name:'Kourosh Salahi', initials:'KS', role:'Supervising TA', org:'UC Berkeley'},
     {name:'Daniel Municio', initials:'DM', role:'Industry supervisor', org:'Foundry Robotics'}
   ],
   // Confirmed deliverables: Dec 11 and Dec 18. Other future dates are proposed.
-  planStart:"2026-11-20", planEnd:"2026-12-18", snapshot:"2026-12-16",
+  planStart:"2026-11-20", planEnd:"2026-12-18", snapshot:"2026-12-18",
   packages:[
   {
     "id": "wp1",
@@ -126,7 +126,7 @@ window.PROJECT = {
     "id": "wp4",
     "title": "Object perception & 3D localisation",
     "start": "2026-12-01",
-    "end": "2026-12-16",
+    "end": "2026-12-18",
     "tasks": [
       {
         "id": "venv",
@@ -255,7 +255,7 @@ window.PROJECT = {
     "id": "wp6",
     "title": "Grasping & motion planning",
     "start": "2026-12-04",
-    "end": "2026-12-16",
+    "end": "2026-12-18",
     "tasks": [
       {
         "id": "gripper-fit",
@@ -295,9 +295,9 @@ window.PROJECT = {
       },
       {
         "id": "accuracy",
-        "title": "Reduce final placement error below 3 mm",
+        "title": "Evaluate placement against the 3 mm limit",
         "initial": "active",
-        "note": "Measured 4.6–7.5 mm on Dec 16."
+        "note": "Target still open. First corrected placement measured 4.0 mm on Dec 18."
       },
       {
         "id": "inspect",
@@ -320,7 +320,7 @@ window.PROJECT = {
       },
       {
         "id": "generalize",
-        "title": "Evaluate generalization across available assemblies"
+        "title": "Review generalization beyond the ignition cover"
       },
       {
         "id": "bimanual",
@@ -337,7 +337,7 @@ window.PROJECT = {
       },
       {
         "id": "handover",
-        "title": "Track a moving hand through a complete transfer",
+        "title": "Evaluate moving-hand tracking for handover",
         "initial": "active"
       }
     ]
@@ -405,7 +405,9 @@ window.PROJECT = {
   },
   {
     "date": "2026-12-18",
-    "title": "Final project website submission",
+    "title": "Single-command cycle and 4.0 mm corrected trial", "task": "pick"
+  },
+  { "date":"2026-12-18", "title": "Final project website submission",
     "task": "website-submit",
     "deadline": true
   }
