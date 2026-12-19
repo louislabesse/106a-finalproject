@@ -8,7 +8,7 @@ window.PROJECT = {
     {name:'Daniel Municio', initials:'DM', role:'Industry supervisor', org:'Foundry Robotics'}
   ],
   // Confirmed deliverables: Dec 11 and Dec 18. Other future dates are proposed.
-  planStart:"2026-11-20", planEnd:"2026-12-18", snapshot:"2026-12-06",
+  planStart:"2026-11-20", planEnd:"2026-12-18", snapshot:"2026-12-16",
   packages:[
   {
     "id": "wp1",
@@ -63,16 +63,22 @@ window.PROJECT = {
     "tasks": [
       {
         "id": "fk",
-        "title": "Implement / verify forward kinematics"
+        "title": "Implement / verify forward kinematics",
+        "initial": "done",
+        "date": "2026-12-08",
+        "approx": true
       },
       {
         "id": "ik",
-        "title": "Implement / verify inverse kinematics"
+        "title": "Implement / verify inverse kinematics",
+        "initial": "done",
+        "date": "2026-12-08",
+        "approx": true
       },
       {
         "id": "frames",
         "title": "Validate robot coordinate frames and TCP poses",
-        "note": "Separate from the resolved TF conflict; full TCP validation not reported."
+        "note": "A pivot test found a roughly 20 mm tool offset. Repeat fixture calibration after inspection."
       }
     ]
   },
@@ -80,7 +86,7 @@ window.PROJECT = {
     "id": "wp3",
     "title": "Wrist camera calibration",
     "start": "2026-12-01",
-    "end": "2026-12-04",
+    "end": "2026-12-10",
     "tasks": [
       {
         "id": "wrist-capture",
@@ -96,7 +102,7 @@ window.PROJECT = {
         "initial": "done",
         "date": "2026-12-04",
         "approx": true,
-        "note": "Hand-eye check supports retaining the existing URDF extrinsics. Calibration scripts are in calibration/."
+        "note": "Initial check followed by an arm B mount correction and cross-camera registration."
       },
       {
         "id": "handeye-validation",
@@ -120,7 +126,7 @@ window.PROJECT = {
     "id": "wp4",
     "title": "Object perception & 3D localisation",
     "start": "2026-12-01",
-    "end": "2026-12-10",
+    "end": "2026-12-16",
     "tasks": [
       {
         "id": "venv",
@@ -176,12 +182,21 @@ window.PROJECT = {
       {
         "id": "pose",
         "title": "Estimate object pose and orientation in robot coordinates",
-        "initial": "active",
-        "note": "Isolated point clouds obtained; quantitative pose accuracy still pending."
+        "initial": "done",
+        "date": "2026-12-08",
+        "approx": true
       },
       {
         "id": "ruler-validation",
         "title": "Validate 3D localisation against ruler measurements"
+      },
+      {
+        "id": "scout",
+        "title": "Evaluate multi-view scouting and document false positives",
+        "initial": "done",
+        "date": "2026-12-16",
+        "approx": true,
+        "note": "Experimental only. Excluded due to false positives."
       }
     ]
   },
@@ -189,31 +204,50 @@ window.PROJECT = {
     "id": "wp5",
     "title": "Overview camera calibration",
     "start": "2026-12-04",
-    "end": "2026-12-09",
+    "end": "2026-12-07",
     "tasks": [
       {
         "id": "global-markers",
         "title": "Place and detect calibration board for overview camera",
-        "initial": "active",
-        "note": "Use the large AprilGrid flat at nine table locations."
+        "initial": "done",
+        "date": "2026-12-06",
+        "approx": true
       },
       {
         "id": "overview-script",
-        "title": "Update overview calibration script on Jetson and prepare synchronized streams"
+        "title": "Update overview calibration script on Jetson and prepare synchronized streams",
+        "initial": "done",
+        "date": "2026-12-06",
+        "approx": true
       },
       {
         "id": "overview-samples",
-        "title": "Capture nine paired overview/wrist observations"
+        "title": "Capture paired observations at 11 board positions",
+        "initial": "done",
+        "date": "2026-12-06",
+        "approx": true
       },
       {
         "id": "global-transform",
         "title": "Solve and publish overview camera-to-world transform",
-        "note": "Overview camera is not in URDF; solve after nine samples."
+        "initial": "done",
+        "date": "2026-12-06",
+        "approx": true
       },
       {
         "id": "global-validation",
         "title": "Validate common frame across cameras",
-        "note": "Targets: RMS < 2 mm and depth range ≥ 30 cm; not yet measured."
+        "initial": "done",
+        "date": "2026-12-06",
+        "approx": true,
+        "note": "1.55 mm RMS over 11 positions."
+      },
+      {
+        "id": "seat",
+        "title": "Probe the engine rim and fit the seat plane",
+        "initial": "done",
+        "date": "2026-12-07",
+        "approx": true
       }
     ]
   },
@@ -226,21 +260,48 @@ window.PROJECT = {
       {
         "id": "gripper-fit",
         "title": "Resolve ignition cover grasp / gripper compatibility",
-        "initial": "active",
-        "note": "Handle approved by Daniel; wider gripper also proposed. Actual opening and solution to verify."
+        "initial": "done",
+        "date": "2026-12-08",
+        "approx": true
       },
       {
         "id": "grasp",
         "title": "Select grasp candidates and approach poses",
-        "note": "Consider superquadrics for simple cover geometry."
+        "initial": "done",
+        "date": "2026-12-08",
+        "approx": true
       },
       {
         "id": "collision",
-        "title": "Plan collision-aware arm motion and verify safety"
+        "title": "Test RRT-Connect paths against an independent collision checker",
+        "initial": "done",
+        "date": "2026-12-09",
+        "approx": true
       },
       {
         "id": "pick",
-        "title": "Demonstrate pick-and-place onto a mount"
+        "title": "Demonstrate pick-and-place onto a mount",
+        "initial": "done",
+        "date": "2026-12-16",
+        "approx": true,
+        "note": "Full cycles demonstrated. Placement tolerance remains open."
+      },
+      {
+        "id": "home",
+        "title": "Add checked HOME paths for both arms",
+        "initial": "done",
+        "date": "2026-12-16",
+        "approx": true
+      },
+      {
+        "id": "accuracy",
+        "title": "Reduce final placement error below 3 mm",
+        "initial": "active",
+        "note": "Measured 4.6–7.5 mm on Dec 16."
+      },
+      {
+        "id": "inspect",
+        "title": "Inspect arm B after contact and repeat fixture calibration"
       }
     ]
   },
@@ -252,7 +313,10 @@ window.PROJECT = {
     "tasks": [
       {
         "id": "presentation",
-        "title": "Prepare and deliver progress presentation — Friday, December 11"
+        "title": "Prepare and deliver progress presentation — Friday, December 11",
+        "initial": "done",
+        "date": "2026-12-11",
+        "approx": false
       },
       {
         "id": "generalize",
@@ -264,16 +328,22 @@ window.PROJECT = {
       },
       {
         "id": "final",
-        "title": "Record demonstration and document results"
+        "title": "Record demonstration and document results",
+        "initial": "active"
       },
       {
         "id": "website-submit",
         "title": "Finalize and submit project website — Friday, December 18"
+      },
+      {
+        "id": "handover",
+        "title": "Track a moving hand through a complete transfer",
+        "initial": "active"
       }
     ]
   }
 ],
-  milestones:[
+ milestones:[
   {
     "date": "2026-11-20",
     "title": "Industrial site visit",
@@ -292,7 +362,7 @@ window.PROJECT = {
   },
   {
     "date": "2026-12-04",
-    "title": "Wrist calibration validated; URDF extrinsics retained",
+    "title": "Initial wrist hand-eye check",
     "task": "handeye-validation",
     "approx": true
   },
@@ -303,10 +373,19 @@ window.PROJECT = {
     "approx": true
   },
   {
+    "date": "2026-12-06",
+    "title": "Overview registered · 1.55 mm RMS",
+    "task": "global-validation"
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Probe the engine rim and fit the seat plane",
+    "task": "seat"
+  },
+  {
     "date": "2026-12-09",
-    "title": "Overview camera-to-world calibration validated",
-    "task": "global-validation",
-    "planned": true
+    "title": "Test RRT-Connect paths against an independent collision checker",
+    "task": "collision"
   },
   {
     "date": "2026-12-11",
@@ -316,9 +395,13 @@ window.PROJECT = {
   },
   {
     "date": "2026-12-16",
-    "title": "Pick-and-place demonstration target",
-    "task": "pick",
-    "planned": true
+    "title": "Full pick-and-place cycles · tolerance still open",
+    "task": "pick"
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Add checked HOME paths for both arms",
+    "task": "home"
   },
   {
     "date": "2026-12-18",
@@ -326,6 +409,5 @@ window.PROJECT = {
     "task": "website-submit",
     "deadline": true
   }
-],
-  gallery:[{file:'manip1.png',title:'Robotic cell / team at work'},{file:'manip2.png',title:'Hands-on manipulation'},{file:'manip3.png',title:'Experimental session'},{file:'manip4.png',title:'Robotic setup'},{file:'manip5.png',title:'Development session'},{file:'manip6.png',title:'Testing and integration'},{file:'rviz.png',title:'RViz robot model'},{file:'calibration.png',title:'ArUco calibration'},{file:'perception.png',title:'Object recognition'}]
+]
 };

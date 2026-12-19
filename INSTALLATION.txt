@@ -1,0 +1,8 @@
+Mise à jour du 18 décembre — site Foundry Robotics
+1. Conserver une copie du dépôt et des règles en production. Comparer les règles si la console a été modifiée séparément.
+2. Firebase Console > Firestore Database > Rules : remplacer par firestore.rules et publier. Storage > Rules : publier storage.rules séparément. GitHub ne publie pas ces règles.
+3. GitHub > main : remplacer index.html, project-data.js, script.js, firebase-backend.js à la racine. Garder style.css et firebase-config.js. Actualiser avec Ctrl+F5.
+4. Un éditeur gère ses publications (compte ayant effectué l’envoi). Pour gérer aussi celles des autres, ajouter le booléen canDeleteUploads = true à son document members dans Firestore et se reconnecter. Ce droit autorise modification ET suppression. Les viewers restent en lecture seule.
+5. Upload : laisser la date vide pour maintenant, ou sélectionner la date de travail en heure de Californie. createdAt reste l’horodatage serveur. Les entrées anciennes utilisent cette date par défaut.
+6. Importer les vidéos dans Drive. Partager en lecture avec les comptes concernés, puis coller les liens de fichiers dans Google Drive videos, un par ligne. Le lecteur ne charge qu’au clic. Si nécessaire utiliser Open in Drive. Les anciennes vidéos restent sur Firebase. Pour les remplacer, éditer la publication, coller le lien et vérifier sa lecture avant de retirer l’ancienne vidéo. Supprimer le lien ne supprime jamais le fichier Drive.
+7. Tester avec une entrée temporaire : photo, lien Drive, date passée, modification, rechargement depuis un autre compte, suppression. Si un nettoyage Storage échoue après sauvegarde, vérifier les fichiers orphelins dans Storage. Les coches déjà enregistrées ont priorité sur les états du calendrier.

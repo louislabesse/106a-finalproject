@@ -1,0 +1,12 @@
+All files are optional; missing files show placeholders.
+manip1.png - robotic cell / team at work (also used in overview)
+manip2.png - hands-on manipulation
+manip3.png - experimental session
+manip4.png - robotic setup
+manip5.png - development session
+manip6.png - testing and integration
+rviz.png - RViz model
+calibration.png - ArUco calibration
+perception.png - object recognition
+No official logos are required. Generic labels can be changed in project-data.js.
+Do not commit confidential photos to public GitHub Pages. Upload approved private media via the authenticated logbook instead.

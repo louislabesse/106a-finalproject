@@ -6,15 +6,17 @@ service firebase.storage {
     function member() { return verified() && firestore.get(memberPath()).data.role in ['editor','viewer']; }
     function editor() { return verified() && firestore.get(memberPath()).data.role == 'editor'; }
     match /uploads/{uid}/{updateId}/{fileId} {
+      function manage() {
+        return editor() && (request.auth.uid == uid || firestore.get(memberPath()).data.get('canDeleteUploads', false) == true);
+      }
       allow read: if member();
-      allow create: if editor() && request.auth.uid == uid
-        && !firestore.exists(/databases/(default)/documents/updates/$(updateId))
+      allow create: if manage()
         && request.resource.size > 0
-        && ((fileId.matches('([0-9]|1[0-9])') && request.resource.size <= 50 * 1024 * 1024
+        && ((fileId.matches('([0-9]|1[0-9]|[0-9a-f-]{36})') && request.resource.size <= 50 * 1024 * 1024
              && request.resource.contentType.matches('image/(png|jpeg|webp|gif)|video/(mp4|webm|quicktime)|application/pdf'))
-            || (fileId.matches('([0-9]|1[0-9])-thumb') && request.resource.size <= 1024 * 1024
+            || (fileId.matches('([0-9]|1[0-9]|[0-9a-f-]{36})-thumb') && request.resource.size <= 1024 * 1024
                 && request.resource.contentType == 'image/webp'));
-      allow delete: if editor() && request.auth.uid == uid && !firestore.exists(/databases/(default)/documents/updates/$(updateId));
+      allow delete: if manage();
       allow update: if false;
     }
   }
