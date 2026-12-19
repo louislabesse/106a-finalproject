@@ -1,8 +1,8 @@
 window.PROJECT = {
   team: [
     {name:'Louis Labesse', initials:'LL', role:'Calibration & documentation', bio:'Mechanical engineering graduate student in product design. Louis collected hand–eye data, checked arm A with a ChArUco board and built the shared website and engineering logbook.', org:'UC Berkeley'},
-    {name:'Paul Lee', initials:'PL', role:'Calibration & system integration', bio:'Student engineer focused on coordinating the two arms. Paul registered the overview camera, probed the engine seat, integrated the placement sequence and evaluated placement error and handover.', org:'UC Berkeley'},
-    {name:'Chaewon Baek', initials:'CB', role:'Perception & manipulation', bio:'Student engineer focused on vision-guided grasping. Chaewon integrated SAM3, extracted 3D part geometry, developed the grasp and IK pipeline and evaluated multi-view scouting.', org:'UC Berkeley'},
+    {name:'Paul Lee', initials:'PL', role:'Calibration & system integration', bio:'Student engineer focused on coordinating the two arms. Paul developed seat detection, camera-guided placement and the one-command cycle. He also built handover tracking and grip measurement.', org:'UC Berkeley'},
+    {name:'Chaewon Baek', initials:'CB', role:'Perception & manipulation', bio:'Student engineer focused on vision-guided grasping. Chaewon integrated the workcell, aligned the wrist cameras and built the perception, trajectory and autonomous pickup software.', org:'UC Berkeley'},
     {name:'Léo Pouilly', initials:'LP', role:'Motion planning & validation', bio:'Student engineer focused on collision-aware motion. Léo recorded RGB-D test data, built and optimized the RRT-Connect planner and checked trajectories against simulated obstacles.', org:'UC Berkeley'},
     {name:'Kourosh Salahi', initials:'KS', role:'Supervising TA', org:'UC Berkeley'},
     {name:'Daniel Municio', initials:'DM', role:'Industry supervisor', org:'Foundry Robotics'}
@@ -297,7 +297,7 @@ window.PROJECT = {
         "id": "accuracy",
         "title": "Evaluate placement against the 3 mm limit",
         "initial": "active",
-        "note": "Target still open. First corrected placement measured 4.0 mm on Dec 18."
+        "note": "2.2 mm by showcase. The Dec 18 correction yielded 4.0 mm at a new position. Consistent compliance remains open."
       },
       {
         "id": "inspect",
@@ -389,7 +389,7 @@ window.PROJECT = {
   },
   {
     "date": "2026-12-11",
-    "title": "Progress presentation — first deliverable",
+    "title": "Showcase · camera feedback reduced placement error from 9.0 to 2.2 mm",
     "task": "presentation",
     "deadline": true
   },

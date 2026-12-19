@@ -1,7 +1,15 @@
 date,metric,min,max,unit,scope
 2026-12-06,Overview registration RMS,1.55,1.55,mm,11 board positions
 2026-12-07,Seat plane RMS,0.59,0.59,mm,Probe fit
+2026-12-11,Placement error before feedback,9.0,9.0,mm,Showcase comparison reported by Paul by Dec 11
+2026-12-11,Placement error after feedback,2.2,2.2,mm,Showcase comparison reported by Paul by Dec 11
 2026-12-16,Seat outline mismatch,0.6,0.7,mm,Vision only
 2026-12-16,Placement error,4.6,7.5,mm,Earlier series
 2026-12-18,Placement error,4.6,8.4,mm,Four runs at fixed engine position
 2026-12-18,Placement error after correction,4.0,4.0,mm,One run at a different position
+,Inter-arm position RMS,,,mm,Below 1 mm after cross-camera calibration
+,Arm B orientation discrepancy,1.1,1.1,deg,CAD comparison
+,Arm B spread before correction,1.76,1.76,mm,Wrist calibration
+,Arm B spread after correction,0.95,0.95,mm,Wrist calibration
+,Grid pitch error contribution,5,9,mm,93 vs 94 mm
+,Chamfer mismatch,0.69,0.69,mm,Approximate contour match
